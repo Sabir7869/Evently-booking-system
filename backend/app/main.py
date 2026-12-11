@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 import app.models  # noqa: F401 - register ORM models before create_all
-from app.database import BACKEND_DIR, Base, engine
+from app.database import BACKEND_DIR, Base, engine, unpooled_engine
 from app.routers import auth, bookings, events, organizers
 
 
@@ -36,10 +36,14 @@ def parse_cors_origins(raw_origins: str) -> list[str]:
 cors_settings = CorsSettings()
 
 
+default_engine = engine
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    """Create database tables if they do not yet exist."""
-    Base.metadata.create_all(bind=engine)
+    """Create database tables if they do not yet exist (using unpooled DDL engine when active)."""
+    ddl_engine = engine if engine is not default_engine else unpooled_engine
+    Base.metadata.create_all(bind=ddl_engine)
     yield
 
 

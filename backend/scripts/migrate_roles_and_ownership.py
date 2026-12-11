@@ -9,7 +9,7 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.database import engine as default_engine  # noqa: E402
+from app.database import unpooled_engine as default_engine  # noqa: E402
 from app.models.organizer_application import OrganizerApplication  # noqa: E402
 
 _CREDENTIALS_RE = re.compile(r"://[^/@\s]+@")
