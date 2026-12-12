@@ -10,7 +10,7 @@ interface EventCardProps {
 export function EventCard({ event }: EventCardProps) {
   const numericPrice = Number(event.ticket_price)
   const formattedPrice =
-    numericPrice === 0 ? 'Free' : `$${numericPrice.toFixed(2)}`
+    numericPrice === 0 ? 'Free' : `₹${numericPrice.toFixed(2)}`
 
   return (
     <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-slate-300">

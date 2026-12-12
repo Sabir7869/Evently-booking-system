@@ -270,7 +270,7 @@ export function ManagedEventsSection({
                           {formatEventDateTime(event.event_datetime)}
                         </td>
                         <td className="px-4 py-3.5 font-medium text-slate-900">
-                          ${Number(event.ticket_price).toFixed(2)}
+                          ₹{Number(event.ticket_price).toFixed(2)}
                         </td>
                         <td className="px-4 py-3.5 text-slate-700">
                           {event.available_seats}
@@ -446,7 +446,7 @@ export function ManagedEventsSection({
 
                   <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-sm">
                     <span className="font-semibold text-slate-900">
-                      ${Number(event.ticket_price).toFixed(2)}
+                      ₹{Number(event.ticket_price).toFixed(2)}
                     </span>
                     <span className="text-slate-600">
                       {event.available_seats} seats available

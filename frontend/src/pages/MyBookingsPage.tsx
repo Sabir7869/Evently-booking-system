@@ -312,7 +312,7 @@ export function MyBookingsPage() {
                         {booking.tickets === 1 ? 'ticket' : 'tickets'}
                       </span>
                       <span className="text-lg font-bold text-slate-900">
-                        ${Number(booking.total_price).toFixed(2)}
+                        ₹{Number(booking.total_price).toFixed(2)}
                       </span>
                     </div>
                     <span className="text-xs text-slate-500">

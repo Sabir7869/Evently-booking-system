@@ -231,7 +231,7 @@ export function AdminCreateEventPage() {
                 htmlFor="create-event-price"
                 className="block text-sm font-medium text-slate-700"
               >
-                Ticket price ($)
+                Ticket price (₹)
               </label>
               <input
                 id="create-event-price"

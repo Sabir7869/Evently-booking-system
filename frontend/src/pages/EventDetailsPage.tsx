@@ -128,10 +128,10 @@ export function EventDetailsPage() {
 
   const unitPrice = Number(event.ticket_price)
   const formattedUnitPrice =
-    unitPrice === 0 ? 'Free' : `$${unitPrice.toFixed(2)}`
+    unitPrice === 0 ? 'Free' : `₹${unitPrice.toFixed(2)}`
   const totalPrice = unitPrice * tickets
   const formattedTotalPrice =
-    totalPrice === 0 ? 'Free' : `$${totalPrice.toFixed(2)}`
+    totalPrice === 0 ? 'Free' : `₹${totalPrice.toFixed(2)}`
 
   const hasStarted = new Date(event.event_datetime).getTime() <= nowMs
   const isSoldOut = event.available_seats <= 0
@@ -298,7 +298,7 @@ export function EventDetailsPage() {
                     <div>
                       <dt className="text-xs text-slate-500">Total Price</dt>
                       <dd className="font-semibold text-slate-900">
-                        ${Number(confirmedBooking.total_price).toFixed(2)}
+                        ₹{Number(confirmedBooking.total_price).toFixed(2)}
                       </dd>
                     </div>
                     <div>
