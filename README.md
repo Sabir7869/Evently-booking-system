@@ -14,8 +14,8 @@ Interactive API Docs: `https://evently-booking-system.onrender.com/docs` (local:
 ## Table of Contents
 
 1. [Project Overview](#1-project-overview)
+   * [Quick Demo Access](#quick-demo-access)
 2. [Key Features](#2-key-features)
-   * [Demo Credentials](#demo-credentials)
 3. [Booking System & Backend Engineering](#3-booking-system--backend-engineering)
 4. [Technology Stack](#4-technology-stack)
 5. [System Architecture](#5-system-architecture)
@@ -39,6 +39,37 @@ Evently solves the core operational problems of a multi-role ticketing platform:
 * **Users (`USER`)** browse and filter upcoming events, book tickets with real-time seat availability checks, view their reservation history, cancel eligible bookings before an event begins, and apply to become an event organizer.
 * **Event Organizers (`ORGANIZER`)** gain access to event creation and management after an administrator approves their application. Organizers can manage only the events they created (`created_by == user.id`), expand seat inventory, and view attendee lists for their own events.
 * **Administrators (`ADMIN`)** oversee the entire platform: managing all events regardless of creator, reviewing pending organizer applications (approve or reject), viewing active organizers, revoking organizer privileges when needed, and inspecting attendees across all events.
+
+---
+
+## Quick Demo Access
+
+These demonstration accounts are provided for demonstration and testing purposes on the live deployment ([Evently — Event Ticket Booking](https://evently-booking-system.vercel.app/)):
+
+| Role | Email | Password |
+| --- | --- | --- |
+| **USER** | `user@gmail.com` | `<shared-privately>` |
+| **ORGANIZER** | `og@gmail.com` | `<shared-privately>` |
+
+> **Security Note:** Because this GitHub repository is public, working passwords are not published here. Credentials are shared privately with the evaluator. **ADMIN** credentials are also withheld from public documentation.
+
+### Admin Permissions
+
+The single platform **ADMIN** holds full management privileges across Evently:
+* View active **ORGANIZER** accounts and their approved organization details (`/admin/organizers`).
+* Review pending organizer applications (`/admin/applications`) and approve or reject them (promoting approved **USER** applicants to **ORGANIZER**).
+* Revoke **ORGANIZER** privileges back to **USER** when required while preserving existing events and bookings.
+* Create, update, add seats to, delete eligible events, and view attendees for **any** event on the platform, regardless of ownership (`/admin`).
+* Manage overall platform event and organizer operations.
+
+### Organizer Workflow
+
+1. A registered **USER** submits an organizer application via `/become-organizer`.
+2. **ADMIN** reviews the `PENDING` application in `/admin/applications`.
+3. **ADMIN** either approves or rejects the request.
+4. Once approved, the user immediately receives **ORGANIZER** privileges (rejected applicants remain **USER** and may reapply).
+5. **ORGANIZER** can create events and manage, edit, add seats, delete eligible events, and view attendees for their own events (`/manage/events`).
+6. **ADMIN** retains full oversight over all events and **ORGANIZER** permissions, including privilege revocation.
 
 ---
 
@@ -80,19 +111,6 @@ Evently solves the core operational problems of a multi-role ticketing platform:
 | Create events | No | No (`403`) | Yes | Yes |
 | Edit / add seats / delete / view attendees | No | No (`403`) | Own events only (`403` otherwise) | All events |
 | Review organizer applications & revoke organizers | No | No (`403`) | No (`403`) | Yes |
-
----
-
-## Demo Credentials
-
-The following demonstration accounts are available for testing standard user and organizer workflows on the deployed application:
-
-| Role | Email | Password |
-| --- | --- | --- |
-| `USER` | `user@gmail.com` | `<shared-privately>` |
-| `ORGANIZER` | `og@gmail.com` | `<shared-privately>` |
-
-> **Note:** These are demonstration accounts only. Because this repository is public, passwords are replaced with placeholders here and will be shared privately for evaluation. Administrative (`ADMIN`) credentials are not published.
 
 ---
 

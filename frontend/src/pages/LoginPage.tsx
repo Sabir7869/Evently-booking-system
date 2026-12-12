@@ -2,6 +2,7 @@ import { type FormEvent, useState } from 'react'
 import { AlertCircle, CheckCircle2, LoaderCircle, LogIn } from 'lucide-react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '../components/Button'
+import { DemoAccountsPanel } from '../components/DemoAccountsPanel'
 import { PageContainer } from '../components/PageContainer'
 import { useAuth } from '../hooks/useAuth'
 import { extractApiErrorMessage } from '../services/api'
@@ -172,6 +173,8 @@ export function LoginPage() {
           </Link>
         </p>
       </div>
+
+      <DemoAccountsPanel />
     </PageContainer>
   )
 }
