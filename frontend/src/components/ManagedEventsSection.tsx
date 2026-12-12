@@ -281,7 +281,7 @@ export function ManagedEventsSection({
                               <Link to={`${basePath}/events/${event.id}/attendees`}>
                                 <Button variant="outline" size="sm">
                                   <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                                  <span>Attendees</span>
+                                  <span>View Attendees</span>
                                 </Button>
                               </Link>
                               <Link to={`${basePath}/events/${event.id}/edit`}>
@@ -457,7 +457,7 @@ export function ManagedEventsSection({
                     <Link to={`${basePath}/events/${event.id}/attendees`}>
                       <Button variant="outline" size="sm">
                         <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Attendees</span>
+                        <span>View Attendees</span>
                       </Button>
                     </Link>
                     <Link to={`${basePath}/events/${event.id}/edit`}>

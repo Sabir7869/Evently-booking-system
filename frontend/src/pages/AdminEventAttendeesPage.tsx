@@ -149,7 +149,8 @@ export function AdminEventAttendeesPage() {
                   <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
                     <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
                       <tr>
-                        <th className="px-4 py-3">User Name</th>
+                        <th className="px-4 py-3">Booking ID</th>
+                        <th className="px-4 py-3">Attendee Name</th>
                         <th className="px-4 py-3">Tickets Booked</th>
                         <th className="px-4 py-3">Booking Date & Time</th>
                         <th className="px-4 py-3">Status</th>
@@ -163,6 +164,9 @@ export function AdminEventAttendeesPage() {
                             key={attendee.booking_id}
                             className="hover:bg-slate-50/60"
                           >
+                            <td className="px-4 py-3.5 font-mono text-xs text-slate-600">
+                              #{attendee.booking_id}
+                            </td>
                             <td className="px-4 py-3.5 font-medium text-slate-900">
                               {attendee.user_name}
                             </td>
@@ -202,7 +206,10 @@ export function AdminEventAttendeesPage() {
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <h3 className="text-base font-semibold text-slate-900">
+                          <span className="font-mono text-xs text-slate-500">
+                            Booking #{attendee.booking_id}
+                          </span>
+                          <h3 className="mt-0.5 text-base font-semibold text-slate-900">
                             {attendee.user_name}
                           </h3>
                           <p className="mt-0.5 text-xs text-slate-500">
