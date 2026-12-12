@@ -35,6 +35,8 @@ export function ManagedEventsSection({
   emptyTitle,
   emptyDescription,
 }: ManagedEventsSectionProps) {
+  const eventsBasePath =
+    basePath === '/admin' ? '/admin/events' : '/manage/events'
   const [events, setEvents] = useState<BackendEvent[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -218,7 +220,7 @@ export function ManagedEventsSection({
             {emptyDescription}
           </p>
           <div className="mt-5">
-            <Link to={`${basePath}/events/create`}>
+            <Link to={`${eventsBasePath}/create`}>
               <Button variant="primary">
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 <span>Create Event</span>
@@ -278,13 +280,13 @@ export function ManagedEventsSection({
                         <td className="px-4 py-3.5 text-right">
                           <div className="flex flex-col items-end gap-2">
                             <div className="inline-flex flex-wrap items-center justify-end gap-2">
-                              <Link to={`${basePath}/events/${event.id}/attendees`}>
+                              <Link to={`${eventsBasePath}/${event.id}/attendees`}>
                                 <Button variant="outline" size="sm">
                                   <Users className="h-3.5 w-3.5" aria-hidden="true" />
                                   <span>View Attendees</span>
                                 </Button>
                               </Link>
-                              <Link to={`${basePath}/events/${event.id}/edit`}>
+                              <Link to={`${eventsBasePath}/${event.id}/edit`}>
                                 <Button variant="outline" size="sm">
                                   <Pencil
                                     className="h-3.5 w-3.5"
@@ -454,13 +456,13 @@ export function ManagedEventsSection({
                   </div>
 
                   <div className="mt-3 flex flex-wrap gap-2 border-t border-slate-100 pt-3">
-                    <Link to={`${basePath}/events/${event.id}/attendees`}>
+                    <Link to={`${eventsBasePath}/${event.id}/attendees`}>
                       <Button variant="outline" size="sm">
                         <Users className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>View Attendees</span>
                       </Button>
                     </Link>
-                    <Link to={`${basePath}/events/${event.id}/edit`}>
+                    <Link to={`${eventsBasePath}/${event.id}/edit`}>
                       <Button variant="outline" size="sm">
                         <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Edit</span>
