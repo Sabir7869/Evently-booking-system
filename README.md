@@ -15,6 +15,7 @@ Interactive API Docs: `https://evently-booking-system.onrender.com/docs` (local:
 
 1. [Project Overview](#1-project-overview)
 2. [Key Features](#2-key-features)
+   * [Demo Credentials](#demo-credentials)
 3. [Booking System & Backend Engineering](#3-booking-system--backend-engineering)
 4. [Technology Stack](#4-technology-stack)
 5. [System Architecture](#5-system-architecture)
@@ -79,6 +80,19 @@ Evently solves the core operational problems of a multi-role ticketing platform:
 | Create events | No | No (`403`) | Yes | Yes |
 | Edit / add seats / delete / view attendees | No | No (`403`) | Own events only (`403` otherwise) | All events |
 | Review organizer applications & revoke organizers | No | No (`403`) | No (`403`) | Yes |
+
+---
+
+## Demo Credentials
+
+The following demonstration accounts are available for testing standard user and organizer workflows on the deployed application:
+
+| Role | Email | Password |
+| --- | --- | --- |
+| `USER` | `user@gmail.com` | `<shared-privately>` |
+| `ORGANIZER` | `og@gmail.com` | `<shared-privately>` |
+
+> **Note:** These are demonstration accounts only. Because this repository is public, passwords are replaced with placeholders here and will be shared privately for evaluation. Administrative (`ADMIN`) credentials are not published.
 
 ---
 
